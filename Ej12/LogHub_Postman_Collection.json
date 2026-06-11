@@ -1,0 +1,341 @@
+{
+	"info": {
+		"name": "LogHub API",
+		"description": "Colección de requests para LogHub - Sistema de Gestión Centralizado de Logs",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Applications",
+			"item": [
+				{
+					"name": "Create Application",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Mi Nueva Aplicación\",\n  \"description\": \"Una aplicación de prueba para LogHub\",\n  \"responsibleEmail\": \"admin@miapp.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/applications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications"]
+						}
+					}
+				},
+				{
+					"name": "Get All Applications",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/applications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications"]
+						}
+					}
+				},
+				{
+					"name": "Get Application by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/applications/{{application_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications", "{{application_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Update Application",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Aplicación Actualizada\",\n  \"description\": \"Nueva descripción de la aplicación\",\n  \"responsibleEmail\": \"newemail@miapp.com\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/applications/{{application_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications", "{{application_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Delete Application",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/applications/{{application_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications", "{{application_id}}"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Logs",
+			"item": [
+				{
+					"name": "Create Log (INFO)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Operación completada correctamente\",\n  \"logLevel\": \"INFO\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs"]
+						}
+					}
+				},
+				{
+					"name": "Create Log (WARNING)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Advertencia: Uso de CPU en 75%\",\n  \"logLevel\": \"WARNING\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs"]
+						}
+					}
+				},
+				{
+					"name": "Create Log (ERROR)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Error en la conexión con la base de datos\",\n  \"logLevel\": \"ERROR\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs"]
+						}
+					}
+				},
+				{
+					"name": "Create Log (CRITICAL)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-API-KEY",
+								"value": "{{api_key}}"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Error crítico: Sistema de archivos no disponible\",\n  \"logLevel\": \"CRITICAL\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs"]
+						}
+					}
+				},
+				{
+					"name": "Get Logs by Application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/logs/application/{{application_id}}",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs", "application", "{{application_id}}"]
+						}
+					}
+				},
+				{
+					"name": "Get Logs by Date Range",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/logs/application/{{application_id}}/range?from=2024-06-11T00:00:00&to=2024-06-11T23:59:59",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs", "application", "{{application_id}}", "range"],
+							"query": [
+								{
+									"key": "from",
+									"value": "2024-06-11T00:00:00"
+								},
+								{
+									"key": "to",
+									"value": "2024-06-11T23:59:59"
+								}
+							]
+						}
+					}
+				},
+				{
+					"name": "Get Log by ID",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/logs/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs", "1"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Error Examples",
+			"item": [
+				{
+					"name": "Create Log without API Key",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Test\",\n  \"logLevel\": \"INFO\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs"]
+						}
+					}
+				},
+				{
+					"name": "Create Log with Invalid API Key",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-API-KEY",
+								"value": "invalid-api-key"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"message\": \"Test\",\n  \"logLevel\": \"INFO\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "logs"]
+						}
+					}
+				},
+				{
+					"name": "Create Application with Invalid Email",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Test App\",\n  \"description\": \"Test\",\n  \"responsibleEmail\": \"invalid-email\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/applications",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications"]
+						}
+					}
+				},
+				{
+					"name": "Get Non-Existent Application",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/applications/00000000-0000-0000-0000-000000000000",
+							"host": ["{{base_url}}"],
+							"path": ["api", "applications", "00000000-0000-0000-0000-000000000000"]
+						}
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8080"
+		},
+		{
+			"key": "application_id",
+			"value": ""
+		},
+		{
+			"key": "api_key",
+			"value": ""
+		}
+	]
+}
